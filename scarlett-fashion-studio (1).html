@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="graffiti" data-irlen="none" data-dyslexia="false" data-energy="all">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arm-McL Academy | Scarlett's Fashion &amp; Garment Design Studio</title>
+  <style>
+    /* ==========================================================================
+       SHARED CSS DESIGN TOKENS (Arm-McL Academy v3.0.0 Compatible)
+       ========================================================================== */
+    :root {
+      --font-scale: 1;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --letter-spacing: 0.01em;
+      --word-spacing: 0.02em;
+      --line-height: 1.6;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      /* Default Theme: Graffiti Neon */
+      --bg-page: #0b0f19;
+      --bg-surface: #131a2b;
+      --bg-card: #192238;
+      --bg-elevated: #222e4a;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #f472b6;
+      --accent-primary-ink: #1f0512;
+      --accent-secondary: #38bdf8;
+      --accent-success: #34d399;
+      --accent-warning: #fbbf24;
+      --accent-danger: #fb7185;
+      --border-subtle: rgba(148, 163, 184, 0.24);
+      --focus-ring: #facc15;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --irlen-tint: transparent;
+    }
+
+    /* Theme: Ocean Calm */
+    html[data-theme="ocean"] {
+      --bg-page: #071921;
+      --bg-surface: #0d2633;
+      --bg-card: #123344;
+      --bg-elevated: #184359;
+      --text-primary: #f0f9ff;
+      --text-secondary: #bae6fd;
+      --text-muted: #7dd3fc;
+      --accent-primary: #2dd4bf;
+      --accent-primary-ink: #042f2e;
+      --accent-secondary: #60a5fa;
+      --accent-success: #4ade80;
+      --accent-warning: #facc15;
+      --accent-danger: #fda4af;
+      --border-subtle: rgba(125, 211, 252, 0.26);
+      --focus-ring: #fde047;
+    }
+
+    /* Theme: Sunset Coral */
+    html[data-theme="sunset"] {
+      --bg-page: #181116;
+      --bg-surface: #241921;
+      --bg-card: #2f212b;
+      --bg-elevated: #3d2b38;
+      --text-primary: #fff7ed;
+      --text-secondary: #fed7aa;
+      --text-muted: #fdba74;
+      --accent-primary: #fb7185;
+      --accent-primary-ink: #27060c;
+      --accent-secondary: #fbbf24;
+      --accent-success: #4ade80;
+      --accent-warning: #fde047;
+      --accent-danger: #fca5a5;
+      --border-subtle: rgba(253, 186, 116, 0.26);
+      --focus-ring: #fde047;
+    }
+
+    /* Theme: High-Contrast Solar (#000000 / #FACC15 WCAG AAA) */
+    html[data-theme="solar"] {
+      --bg-page: #000000;
+      --bg-surface: #0a0a0a;
+      --bg-card: #121212;
+      --bg-elevated: #1c1c1c;
+      --text-primary: #facc15;
+      --text-secondary: #fef08a;
+      --text-muted: #fde047;
+      --accent-primary: #facc15;
+      --accent-primary-ink: #000000;
+      --accent-secondary: #ffffff;
+      --accent-success: #4ade80;
+      --accent-warning: #facc15;
+      --accent-danger: #ff6b6b;
+      --border-subtle: #facc15;
+      --focus-ring: #ffffff;
+      --shadow-card: none;
+    }
+
+    /* Non-blocking Irlen Reading Overlays */
+    html[data-irlen="peach"] { --irlen-tint: rgba(255, 183, 128, 0.14); }
+    html[data-irlen="aqua"]  { --irlen-tint: rgba(103, 232, 249, 0.13); }
+    html[data-irlen="rose"]  { --irlen-tint: rgba(244, 114, 182, 0.13); }
+    html[data-irlen="mint"]  { --irlen-tint: rgba(110, 231, 183, 0.13); }
+
+    /* Dyslexia Spacing Mode */
+    html[data-dyslexia="true"] {
+      --letter-spacing: 0.06em;
+      --word-spacing: 0.16em;
+      --line-height: 1.85;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      letter-spacing: var(--letter-spacing);
+      word-spacing: var(--word-spacing);
+      line-height: var(--line-height);
+      min-height: 100vh;
+    }
+
+    .irlen-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--irlen-tint);
+      pointer-events: none;
+      z-index: 9998;
+      transition: background 0.2s ease;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      z-index: 10000;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 18px 64px;
+    }
+
+    /* Header */
+    .top-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .brand-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #050811;
+      font-weight: 900;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title-group h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      margin: 3px 0 0;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Buttons (Minimum 48px x 48px WCAG Touch Target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      min-width: 48px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--accent-primary);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      border-color: var(--accent-primary);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      background: var(--accent-primary);
+    }
+
+    .btn-secondary {
+      background: var(--accent-secondary);
+      color: #04131d;
+      border-color: var(--accent-secondary);
+      font-weight: 700;
+    }
+
+    .btn-secondary:hover {
+      filter: brightness(1.08);
+      background: var(--accent-secondary);
+    }
+
+    .btn[aria-pressed="true"] {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      border-color: var(--accent-primary);
+    }
+
+    /* Accessibility & Energy Toolbar */
+    .a11y-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    select.control-select,
+    input.control-input,
+    textarea.control-textarea {
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    select.control-select {
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    textarea.control-textarea {
+      min-height: 92px;
+      resize: vertical;
+      width: 100%;
+    }
+
+    /* Non-Blocking Status Toast */
+    .status-toast {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-elevated);
+      border-left: 5px solid var(--accent-primary);
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .status-toast[hidden] {
+      display: none;
+    }
+
+    /* Energy Focus Banner */
+    .energy-banner {
+      background: var(--bg-surface);
+      border: 2px solid var(--accent-secondary);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .energy-banner-copy h2 {
+      margin: 0 0 4px;
+      font-size: 1.08rem;
+      color: var(--accent-secondary);
+    }
+
+    .energy-banner-copy p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    /* Progress Strip */
+    .progress-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 4px 0 8px;
+      color: var(--accent-primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-success));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Tabs */
+    .module-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      flex: 1 1 200px;
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-primary);
+      background: var(--bg-card);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--bg-card);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px rgba(244, 114, 182, 0.25);
+    }
+
+    .tab-pill {
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .tab-btn[aria-selected="true"] .tab-pill {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .module-panel {
+      display: none;
+    }
+    .module-panel.active {
+      display: block;
+    }
+
+    /* Cards & Grids */
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.42rem;
+    }
+
+    .studio-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--bg-elevated);
+      color: var(--accent-primary);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .info-card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.12rem;
+      color: var(--accent-primary);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .info-card li {
+      margin-bottom: 8px;
+    }
+
+    /* 5 Fresh Ideas Spark Cards */
+    .spark-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spark-card.selected-spark {
+      border: 2px solid var(--accent-success);
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.22);
+    }
+
+    .spark-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lens-badge {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .spark-card h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .spark-card p {
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    /* Capstone Project Stages & Energy Badges */
+    .stage-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stage-card.dimmed {
+      opacity: 0.45;
+    }
+
+    .stage-card.highlighted {
+      border: 2px solid var(--accent-primary);
+    }
+
+    .stage-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .energy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .energy-deep {
+      background: rgba(251, 113, 133, 0.2);
+      color: #fda4af;
+      border: 1px solid rgba(251, 113, 133, 0.45);
+    }
+
+    .energy-steady {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fde047;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .energy-low {
+      background: rgba(52, 211, 153, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .check-item:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      accent-color: var(--accent-primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Interactive Pattern & Yardage Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .calc-result {
+      background: var(--bg-elevated);
+      border-left: 4px solid var(--accent-success);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .calc-result h4 {
+      margin: 0 0 8px;
+      color: var(--accent-success);
+    }
+
+    /* Tech Pack Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    /* Quiz */
+    .quiz-q {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-q legend {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .quiz-option input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .quiz-explanation {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      font-size: 0.93rem;
+    }
+
+    /* Printable Sloper Measurement Chart & Troubleshooting Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table.studio-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    table.studio-table th,
+    table.studio-table td {
+      padding: 11px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    table.studio-table th {
+      background: var(--bg-elevated);
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    table.studio-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .meas-input {
+      width: 92px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .print-mirror {
+      display: none;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .trouble-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--accent-secondary);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+
+    .trouble-card[hidden] {
+      display: none;
+    }
+
+    .trouble-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--accent-primary);
+    }
+
+    .trouble-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .trouble-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      color: var(--accent-secondary);
+      margin-bottom: 6px;
+    }
+
+    .print-only-header {
+      display: none;
+    }
+
+    footer.app-footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       PRINT STYLESHEET (Clean Ink-Saving Reference Sheet for Sewing Table)
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.4 !important;
+      }
+
+      .irlen-overlay,
+      .skip-link,
+      .top-header,
+      .status-toast,
+      .energy-banner,
+      .progress-strip,
+      .module-nav,
+      .filter-bar,
+      .no-print,
+      footer.app-footer {
+        display: none !important;
+      }
+
+      .app-shell {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+      }
+
+      .print-only-header h1 {
+        margin: 0 0 4px;
+        font-size: 16pt;
+        color: #000000;
+      }
+
+      .print-only-header p {
+        margin: 0;
+        font-size: 9.5pt;
+        color: #222222;
+      }
+
+      /* Always print Tab 5 (Sloper Chart & Troubleshooting Guide) cleanly */
+      .module-panel {
+        display: none !important;
+      }
+      #panel-reference {
+        display: block !important;
+      }
+
+      .hero-card,
+      .info-card,
+      .trouble-card {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #333333 !important;
+        box-shadow: none !important;
+        padding: 12px !important;
+        margin-bottom: 14px !important;
+        break-inside: avoid;
+      }
+
+      .hero-card h2,
+      .info-card h3,
+      .trouble-card h3,
+      table.studio-table th {
+        color: #000000 !important;
+        background: #eeeeee !important;
+      }
+
+      .studio-tag,
+      .trouble-pill {
+        background: #eeeeee !important;
+        color: #000000 !important;
+        border: 1px solid #666666 !important;
+      }
+
+      table.studio-table th,
+      table.studio-table td {
+        border: 1px solid #444444 !important;
+        padding: 6px 8px !important;
+        color: #000000 !important;
+      }
+
+      /* Hide interactive number inputs and show crisp print-mirror text */
+      .meas-input {
+        display: none !important;
+      }
+
+      .print-mirror {
+        display: inline-block !important;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        min-width: 58px;
+        border-bottom: 1px solid #000000;
+        padding: 2px 4px;
+        color: #000000 !important;
+      }
+
+      /* Print ALL troubleshooting cards regardless of screen filter */
+      .trouble-card[hidden] {
+        display: block !important;
+      }
+
+      .page-break-before {
+        page-break-before: always;
+        break-before: page;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="irlen-overlay" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Skip to Scarlett's design studio</a>
+
+  <div class="app-shell">
+    <!-- PRINT-ONLY SEWING TABLE HEADER -->
+    <div class="print-only-header">
+      <h1>Arm-McL Academy &mdash; Scarlett's Sloper Chart &amp; Stitch Troubleshooting Sheet</h1>
+      <p id="print-meta-line">1:6 Fashion Doll &amp; Teen Sloper Measurements (cm) + Sewing Machine Quick-Fix Reference</p>
+    </div>
+
+    <!-- HEADER & ACCESSIBILITY CONTROLS -->
+    <header class="top-header">
+      <div class="brand-row">
+        <div class="brand-title-group">
+          <div class="brand-badge" aria-hidden="true">SD</div>
+          <div>
+            <h1>Arm-McL Academy: Scarlett's Fashion Design Studio</h1>
+            <p class="brand-subtitle">From Doll Scale &amp; DIY Sewing to Original Garment Architecture &bull; Built for Scarlett (13)</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn" id="tts-btn" hidden aria-label="Read current tab aloud">
+            <span aria-hidden="true">&#128266;</span> <span id="tts-label">Read Aloud</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="print-sheet-btn">
+            <span aria-hidden="true">&#128424;</span> Print Chart &amp; Stitch Guide
+          </button>
+          <button type="button" class="btn btn-primary" id="copy-academy-btn">
+            <span aria-hidden="true">&#128203;</span> Copy Progress for Academy App
+          </button>
+          <button type="button" class="btn" id="export-json-btn">
+            <span aria-hidden="true">&#128190;</span> Export JSON
+          </button>
+        </div>
+      </div>
+
+      <div class="a11y-bar" role="region" aria-label="Energy filter and display preferences">
+        <div class="control-group">
+          <label for="energy-select">Today's Creative Energy</label>
+          <select id="energy-select" class="control-select">
+            <option value="all">Show All Project Steps</option>
+            <option value="deep">Sharp &amp; Inventive (Deep Work)</option>
+            <option value="steady">Steady &amp; Hands-On (Making)</option>
+            <option value="low">Low Drain / Chill (Sketch &amp; Sort)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="theme-select">Studio Theme</label>
+          <select id="theme-select" class="control-select">
+            <option value="graffiti">Graffiti Neon (Default)</option>
+            <option value="ocean">Ocean Calm</option>
+            <option value="sunset">Sunset Coral</option>
+            <option value="solar">High-Contrast Solar (Black/Yellow)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="irlen-select">Irlen Reading Tint</label>
+          <select id="irlen-select" class="control-select">
+            <option value="none">None</option>
+            <option value="peach">Soft Peach</option>
+            <option value="aqua">Cool Aqua</option>
+            <option value="rose">Gentle Rose</option>
+            <option value="mint">Calm Mint</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="scale-select">Text Size</label>
+          <select id="scale-select" class="control-select">
+            <option value="1">Standard (100%)</option>
+            <option value="1.15">Large (115%)</option>
+            <option value="1.3">Extra Large (130%)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="dyslexia-btn">Reading Spacing</label>
+          <button type="button" id="dyslexia-btn" class="btn" aria-pressed="false">
+            Dyslexia Spacing: Off
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- NON-BLOCKING ARIA TOAST -->
+    <div id="status-toast" class="status-toast" role="status" aria-live="polite" hidden>
+      <span id="status-text"></span>
+      <button type="button" class="btn" id="dismiss-toast-btn" aria-label="Dismiss notification">OK</button>
+    </div>
+
+    <!-- ENERGY MATCH CALLOUT -->
+    <section class="energy-banner" aria-label="Energy-matched recommendation">
+      <div class="energy-banner-copy">
+        <h2 id="energy-heading">&#9889; Energy Match: All Studio Modes Active</h2>
+        <p id="energy-advice">
+          Pick a <strong>Fresh Design Brief</strong> in Tab 1 first, or switch <strong>Today's Creative Energy</strong> above to match whatever headspace you're in right now.
+        </p>
+      </div>
+      <button type="button" class="btn" id="jump-project-btn">Open Structured Project &rarr;</button>
+    </section>
+
+    <!-- PROGRESS STRIP -->
+    <section class="progress-strip" aria-label="Design studio progress">
+      <div class="stat-card">
+        <div class="stat-label">Chosen Design Brief</div>
+        <div class="stat-value" id="stat-brief" style="font-size: 1.05rem; line-height: 1.3;">Not Picked Yet</div>
+        <div class="stat-label" id="stat-brief-sub">Choose 1 of 5 sparks in Tab 1</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Project Milestones Done</div>
+        <div class="stat-value" id="stat-steps">0 / 12</div>
+        <div class="progress-track"><div class="progress-fill" id="bar-steps"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Garment Engineering Quiz</div>
+        <div class="stat-value" id="stat-quiz">0 / 6</div>
+        <div class="progress-track"><div class="progress-fill" id="bar-quiz"></div></div>
+      </div>
+    </section>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="module-nav" role="tablist" aria-label="Fashion studio sections">
+      <button type="button" role="tab" class="tab-btn" id="tab-sparks" aria-selected="true" aria-controls="panel-sparks" data-target="panel-sparks">
+        <span>1. 5 Fresh Design Sparks</span>
+        <span class="tab-pill">Pick Brief</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-project" aria-selected="false" aria-controls="panel-project" data-target="panel-project">
+        <span>2. 6-Stage Capstone Project</span>
+        <span class="tab-pill" id="pill-steps">0/12 Steps</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-tools" aria-selected="false" aria-controls="panel-tools" data-target="panel-tools">
+        <span>3. Pattern Lab &amp; Tech Pack</span>
+        <span class="tab-pill">Tools</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-craft" aria-selected="false" aria-controls="panel-craft" data-target="panel-craft">
+        <span>4. Pro Sewing &amp; Quiz</span>
+        <span class="tab-pill" id="pill-quiz">0/6 Quiz</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-reference" aria-selected="false" aria-controls="panel-reference" data-target="panel-reference">
+        <span>5. Sloper Chart &amp; Stitch Fix</span>
+        <span class="tab-pill">Printable</span>
+      </button>
+    </nav>
+
+    <main id="main-content">
+      <!-- ====================================================================
+           TAB 1: 5 FRESH IDEAS FOR SCARLETT'S NEXT COLLECTION
+           ==================================================================== -->
+      <section id="panel-sparks" class="module-panel active" role="tabpanel" aria-labelledby="tab-sparks">
+        <article class="hero-card">
+          <span class="studio-tag">Level Up Your Existing Sewing Skills</span>
+          <h2>5 Fresh Design Directions Built for Your Style</h2>
+          <p>
+            You already know how to measure, cut, and sew clothes for yourself and for dolls. Real fashion designers bridge those two worlds: they test wild silhouettes in <strong>miniature scale</strong> first, then engineer them into <strong>wearable human-scale pieces</strong>. Pick the spark below that excites you most to lock it into your Capstone Project:
+          </p>
+        </article>
+
+        <div class="spark-card" id="spark-1">
+          <div class="spark-header">
+            <span class="lens-badge">1. &#128293; Contrarian Take &bull; Doll-to-Human Maquette Engineering</span>
+            <button type="button" class="btn btn-primary select-brief-btn" data-brief="Doll-to-Human Maquette Engineering">
+              Choose This Brief
+            </button>
+          </div>
+          <h3>Stop treating doll clothes as "just toys"—use 1:6 scale prototypes like a Paris atelier!</h3>
+          <p>
+            Top couture houses drape miniature half-scale garments before cutting expensive full-size fabric. Design one bold outfit first as a precision doll prototype to solve sleeve movement and seam placement, then scale the exact pattern up to your own measurements.
+          </p>
+        </div>
+
+        <div class="spark-card" id="spark-2">
+          <div class="spark-header">
+            <span class="lens-badge">2. &#128214; Story Hook &bull; Character-World Streetwear</span>
+            <button type="button" class="btn btn-primary select-brief-btn" data-brief="Character-World Streetwear">
+              Choose This Brief
+            </button>
+          </div>
+          <h3>Turn one of your original story characters into a wearable everyday outfit.</h3>
+          <p>
+            Take a character you have drawn or written about and translate their personality into real fabric—not as a stiff costume, but as modern streetwear (custom cargo pockets, asymmetric hood, contrast topstitching, or hidden inner-lining symbols) you can actually wear out.
+          </p>
+        </div>
+
+        <div class="spark-card" id="spark-3">
+          <div class="spark-header">
+            <span class="lens-badge">3. &#128202; Structural Geometry &bull; Zero-Waste Kinetic Activewear</span>
+            <button type="button" class="btn btn-primary select-brief-btn" data-brief="Zero-Waste Kinetic Activewear">
+              Choose This Brief
+            </button>
+          </div>
+          <h3>Engineer an athletic or movement piece using geometric pattern blocks with &lt;5% fabric scrap.</h3>
+          <p>
+            Combine your athletic eye for how clothes stretch and move with clean pattern geometry (gussets, raglan sleeves, and articulated knees/elbows) laid out on paper like a jigsaw puzzle so almost zero fabric goes in the bin.
+          </p>
+        </div>
+
+        <div class="spark-card" id="spark-4">
+          <div class="spark-header">
+            <span class="lens-badge">4. &#9989; Practical Playbook &bull; 3-Garment Thrift-Flip Capsule</span>
+            <button type="button" class="btn btn-primary select-brief-btn" data-brief="3-Garment Thrift-Flip Capsule">
+              Choose This Brief
+            </button>
+          </div>
+          <h3>Deconstruct 2–3 oversized secondhand pieces into one unified designer co-ord set.</h3>
+          <p>
+            Unpick existing collars, waistbands, and seams from charity-shop shirts, denim, or hoodies, press the fabric flat, and re-cut them into a coordinated top + bottom or outerwear piece with matching hardware and trim.
+          </p>
+        </div>
+
+        <div class="spark-card" id="spark-5">
+          <div class="spark-header">
+            <span class="lens-badge">5. &#127919; What Most Designers Miss &bull; Modular Convertible Garment</span>
+            <button type="button" class="btn btn-primary select-brief-btn" data-brief="Modular Convertible Garment">
+              Choose This Brief
+            </button>
+          </div>
+          <h3>Design one garment that transforms into 3 different silhouettes using snaps, ties, or zips.</h3>
+          <p>
+            Most beginners design a single static look. Instead, engineer hidden snaps, detachable sleeves, reversible panels, or drawstring ruching so one piece shifts from full-length to cropped or layered in 10 seconds.
+          </p>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 2: 6-STAGE STRUCTURED CAPSTONE PROJECT (ENERGY-TAGGED)
+           ==================================================================== -->
+      <section id="panel-project" class="module-panel" role="tabpanel" aria-labelledby="tab-project">
+        <article class="hero-card">
+          <span class="studio-tag">Structured Academy Capstone</span>
+          <h2>The 6-Stage Garment Design Pipeline</h2>
+          <p>
+            Every real garment moves through six clear stages. Each stage is tagged by <strong>brain energy</strong> so you can keep moving forward whether you want a big creative session or an easy 15-minute win.
+          </p>
+        </article>
+
+        <div class="stage-card" data-tier="deep">
+          <div class="stage-top">
+            <h3>Stage 1: Concept Board &amp; Croquis Fashion Sketch</h3>
+            <span class="energy-pill energy-deep">&#128308; Deep Work &bull; Creative Invention</span>
+          </div>
+          <p>Draw front and back flat technical sketches showing every seam line, pocket, fastening, and fabric texture—plus 3 colour swatches.</p>
+          <label class="check-item">
+            <input type="checkbox" data-step="s1_a" />
+            <span>Draw front + back flat design views (not just a front pose) with clear seam lines.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="s1_b" />
+            <span>Write 3 design rules for your piece (e.g. must allow full arm reach, has 2 secure pockets, uses contrast stitching).</span>
+          </label>
+        </div>
+
+        <div class="stage-card" data-tier="low">
+          <div class="stage-top">
+            <h3>Stage 2: Body / Doll Measurement &amp; Fabric Swatch Audit</h3>
+            <span class="energy-pill energy-low">&#128994; Low Drain &bull; ~15 Mins</span>
+          </div>
+          <p>Take accurate measurements (or doll scale measurements) in Tab 5's Sloper Chart and test how your chosen fabric stretches, drapes, and presses under an iron.</p>
+          <label class="check-item">
+            <input type="checkbox" data-step="s2_a" />
+            <span>Record chest/bust, waist, hip, shoulder width, and sleeve/garment lengths in Tab 5's Sloper Chart.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="s2_b" />
+            <span>Test a 10cm &times; 10cm fabric scrap: check stretch percentage, fray level, and safe iron heat setting.</span>
+          </label>
+        </div>
+
+        <div class="stage-card" data-tier="deep">
+          <div class="stage-top">
+            <h3>Stage 3: Pattern Drafting &amp; Seam Allowance Engineering</h3>
+            <span class="energy-pill energy-deep">&#128308; Deep Work &bull; Spatial Maths</span>
+          </div>
+          <p>Draft your paper pattern pieces with grainline arrows, notch marks (so curves match up cleanly), and exact 1.5 cm seam allowances.</p>
+          <label class="check-item">
+            <input type="checkbox" data-step="s3_a" />
+            <span>Mark the straight-of-grain arrow parallel to the fabric selvedge on every single paper piece.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="s3_b" />
+            <span>Add matching balance notches on armholes, sleeves, or waist seams before cutting fabric.</span>
+          </label>
+        </div>
+
+        <div class="stage-card" data-tier="steady">
+          <div class="stage-top">
+            <h3>Stage 4: Toile (Mock-Up) Cut, Baste &amp; Fit Check</h3>
+            <span class="energy-pill energy-steady">&#128993; Steady Work &bull; Hands-On Focus</span>
+          </div>
+          <p>Cut and baste a test version (or miniature scale prototype) from scrap cotton/calico first so you can fix fit issues before touching your best fabric.</p>
+          <label class="check-item">
+            <input type="checkbox" data-step="s4_a" />
+            <span>Pin and sew the mock-up with long basting stitches; test movement (sitting, raising arms, bending).</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="s4_b" />
+            <span>Pin any fit adjustments directly onto the mock-up and transfer those changes back onto your paper pattern.</span>
+          </label>
+        </div>
+
+        <div class="stage-card" data-tier="steady">
+          <div class="stage-top">
+            <h3>Stage 5: Final Fabric Cut, Stitch &amp; Press As You Sew</h3>
+            <span class="energy-pill energy-steady">&#128993; Steady Work &bull; Precision Build</span>
+          </div>
+          <p>Construct the final garment in the right order: inner darts/pockets first, then main seams, neckline/collar, sleeves, closures, and hem last.</p>
+          <label class="check-item">
+            <input type="checkbox" data-step="s5_a" />
+            <span>Finish raw inside edges (zigzag stitch, French seam, or bias binding) so the inside looks as neat as the outside.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="s5_b" />
+            <span>Press every seam flat with an iron right after sewing it (never wait until the end!).</span>
+          </label>
+        </div>
+
+        <div class="stage-card" data-tier="low">
+          <div class="stage-top">
+            <h3>Stage 6: Final Tech Pack, Lookbook Photo &amp; Academy Log</h3>
+            <span class="energy-pill energy-low">&#128994; Low Drain &bull; ~10 Mins</span>
+          </div>
+          <p>Complete your Tech Pack in Tab 3, take front/back/detail photos of your finished piece, and copy your completion report into Arm-McL Academy.</p>
+          <label class="check-item">
+            <input type="checkbox" data-step="s6_a" />
+            <span>Fill in your garment name, fabric notes, and what you would improve next time in Tab 3.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-step="s6_b" />
+            <span>Click "Copy Progress for Academy App" at the top and log your finished project in Arm-McL Academy.</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 3: PATTERN LAB CALCULATOR & STUDIO TECH PACK
+           ==================================================================== -->
+      <section id="panel-tools" class="module-panel" role="tabpanel" aria-labelledby="tab-tools">
+        <article class="hero-card">
+          <span class="studio-tag">Interactive Studio Tools</span>
+          <h2>Pattern Ease Calculator &amp; Digital Tech Pack</h2>
+          <p>
+            Calculate exact pattern cutting widths (including wearing ease and seam allowance) for either <strong>Human Scale</strong> or <strong>1:6 Doll Prototype Scale</strong>, then save your official garment Tech Pack below.
+          </p>
+        </article>
+
+        <div class="info-card" style="margin-bottom: 20px;">
+          <h3>1. Pattern Cutting &amp; Fabric Yardage Calculator</h3>
+          <div class="calc-grid">
+            <div class="control-group">
+              <label for="calc-scale">Garment Scale</label>
+              <select id="calc-scale" class="control-select">
+                <option value="human">Full Human Size (cm)</option>
+                <option value="doll">1:6 Doll Prototype (cm)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="calc-fit">Silhouette Fit &amp; Ease</label>
+              <select id="calc-fit" class="control-select">
+                <option value="fitted">Fitted / Stretch (+4 cm human / +0.8 cm doll)</option>
+                <option value="regular" selected>Everyday Regular (+8 cm human / +1.5 cm doll)</option>
+                <option value="oversized">Oversized Streetwear (+16 cm human / +3 cm doll)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="calc-chest">Chest / Widest Torso (cm)</label>
+              <input type="number" id="calc-chest" class="control-input" value="84" min="5" max="200" step="0.5" />
+            </div>
+            <div class="control-group">
+              <label for="calc-length">Desired Finished Length (cm)</label>
+              <input type="number" id="calc-length" class="control-input" value="60" min="4" max="180" step="0.5" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="run-calc-btn">Calculate Pattern Dimensions</button>
+
+          <div class="calc-result" id="calc-output">
+            <h4>Ready to Calculate</h4>
+            <p style="margin: 0;">Enter your measurements above and click <strong>Calculate Pattern Dimensions</strong> to get your front/back panel cut widths, hem/seam allowances, and recommended fabric length.</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>2. Scarlett's Garment Tech Pack (Auto-Saves Offline)</h3>
+          <div class="form-grid">
+            <div class="control-group">
+              <label for="tp-title">Collection / Garment Name</label>
+              <input type="text" id="tp-title" class="control-input" placeholder="e.g. Eclipse Asymmetric Utility Jacket" />
+            </div>
+            <div class="control-group">
+              <label for="tp-fabric">Main Fabric &amp; Lining Choice</label>
+              <input type="text" id="tp-fabric" class="control-input" placeholder="e.g. Heavy cotton twill + contrast ripstop lining" />
+            </div>
+            <div class="control-group">
+              <label for="tp-closures">Fastenings &amp; Hardware</label>
+              <input type="text" id="tp-closures" class="control-input" placeholder="e.g. Open-end zip, 4 metal snaps, cotton drawstring" />
+            </div>
+          </div>
+          <div class="control-group" style="margin-bottom: 14px;">
+            <label for="tp-notes">Construction Notes &amp; Story Inspiration</label>
+            <textarea id="tp-notes" class="control-textarea" placeholder="Describe your character or design story, tricky seams solved in your mock-up, and custom details..."></textarea>
+          </div>
+          <button type="button" class="btn btn-primary" id="save-tp-btn">Save Tech Pack</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 4: PRO SEWING TECHNIQUES & KNOWLEDGE CHECK
+           ==================================================================== -->
+      <section id="panel-craft" class="module-panel" role="tabpanel" aria-labelledby="tab-craft">
+        <article class="hero-card">
+          <span class="studio-tag">Atelier Craftsmanship</span>
+          <h2>Pro Garment Techniques That Separate DIY from Designer</h2>
+          <p>
+            Master these four pro habits to make every piece you sew hang cleanly, survive washing, and feel comfortable to wear all day:
+          </p>
+        </article>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>Grainline &amp; Stretch Direction</h3>
+            <ul>
+              <li><strong>Lengthwise Grain (Warp):</strong> Runs parallel to the finished selvedge edge—strongest and stretches the least. Use this vertically down the body.</li>
+              <li><strong>Crosswise Grain (Weft):</strong> Runs from selvedge to selvedge—has slight natural give.</li>
+              <li><strong>True Bias (45&deg; angle):</strong> Stretches diagonally; ideal for curved necklines (bias binding) and fluid, drapey skirts.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Clipping Curves &amp; Trimming Corners</h3>
+            <ul>
+              <li><strong>Concave Curves (necklines, armholes):</strong> Snip tiny V-notches into the seam allowance up to 2 mm from the stitch line so the fabric lies flat without puckering when turned right-side out.</li>
+              <li><strong>Corners (collars, pocket flaps):</strong> Trim the corner point diagonally at 45&deg; before turning so corners look crisp and sharp instead of lumpy.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Seam Finishes for Durability</h3>
+            <ul>
+              <li><strong>French Seam:</strong> Encloses raw edges completely inside a double-stitched tube—ideal for lightweight cottons and unlined garments.</li>
+              <li><strong>Flat-Felled Seam:</strong> The ultra-strong double-stitched seam used on jeans and activewear—zero exposed raw edges inside.</li>
+              <li><strong>Staystitching:</strong> A single line of stitching inside the seam allowance on curved necklines before assembly so they never stretch out of shape.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Needle &amp; Thread Matching</h3>
+            <ul>
+              <li><strong>Universal Needle (80/12):</strong> Everyday woven cottons, linen, and poly-cotton.</li>
+              <li><strong>Ballpoint / Jersey Needle (75/11 or 80/12):</strong> Rounded tip slides between knit loops without snagging T-shirt jersey or activewear.</li>
+              <li><strong>Denim / Topstitch Needle (90/14 or 100/16):</strong> Thick shaft for heavy canvas, denim, and bold decorative topstitching.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3>Garment Engineering Knowledge Check (6 Questions)</h3>
+          <div id="quiz-container"></div>
+          <button type="button" class="btn btn-primary" id="grade-quiz-btn">Check My Answers</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 5: PRINTABLE 1:6 DOLL & TEEN SLOPER CHART + STITCH TROUBLESHOOTER
+           ==================================================================== -->
+      <section id="panel-reference" class="module-panel" role="tabpanel" aria-labelledby="tab-reference">
+        <article class="hero-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px;">
+            <div>
+              <span class="studio-tag">Printable Studio Reference &amp; Custom Measurement Log</span>
+              <h2>1:6 Doll &amp; Teen Sloper Measurement Chart</h2>
+              <p style="margin-bottom: 0;">
+                Type your doll's and your own measurements into the right-hand boxes below (they auto-save offline). Click <strong>Print Chart &amp; Stitch Guide</strong> to print a clean, ink-friendly A4 reference sheet for your sewing table.
+              </p>
+            </div>
+            <button type="button" class="btn btn-secondary no-print" id="print-tab-btn">
+              <span aria-hidden="true">&#128424;</span> Print A4 Reference Sheet
+            </button>
+          </div>
+        </article>
+
+        <!-- Sloper Measurement Table -->
+        <div class="info-card" style="margin-bottom: 22px;">
+          <h3>Master Sloper Block Measurements (All Values in Centimetres)</h3>
+          <div class="table-wrap">
+            <table class="studio-table">
+              <thead>
+                <tr>
+                  <th>Landmark</th>
+                  <th>How to Measure Accurately</th>
+                  <th>1:6 Doll Ref (cm)</th>
+                  <th>Teen Sloper Ref (cm)</th>
+                  <th>Scarlett's Doll (cm)</th>
+                  <th>Scarlett's Own (cm)</th>
+                </tr>
+              </thead>
+              <tbody id="sloper-tbody"></tbody>
+            </table>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;" class="no-print">
+            <button type="button" class="btn btn-primary" id="sync-calc-btn">
+              Send Chest &amp; Length to Pattern Calculator &rarr;
+            </button>
+            <button type="button" class="btn" id="clear-meas-btn">
+              Clear Custom Measurements
+            </button>
+          </div>
+        </div>
+
+        <!-- Fabric & Stitch Troubleshooting Guide -->
+        <div class="hero-card page-break-before">
+          <span class="studio-tag">Sewing Machine &amp; Hand-Stitch Rescue</span>
+          <h2>Fabric &amp; Stitch Troubleshooting Guide</h2>
+          <p>
+            When a seam bunches, skips, or jams—especially on tiny doll curves or stretchy sportswear—check the symptom below before changing settings at random:
+          </p>
+
+          <div class="filter-bar no-print" role="group" aria-label="Filter troubleshooting issues">
+            <button type="button" class="btn filter-btn" data-cat="all" aria-pressed="true">All 8 Issues</button>
+            <button type="button" class="btn filter-btn" data-cat="tension" aria-pressed="false">Thread &amp; Tension</button>
+            <button type="button" class="btn filter-btn" data-cat="stretch" aria-pressed="false">Stretch &amp; Knits</button>
+            <button type="button" class="btn filter-btn" data-cat="mini" aria-pressed="false">Doll Scale &amp; Thin Fabric</button>
+            <button type="button" class="btn filter-btn" data-cat="heavy" aria-pressed="false">Denim &amp; Thick Seams</button>
+          </div>
+
+          <div id="trouble-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Arm-McL Academy &bull; Scarlett's Fashion Design Studio (Offline-First HTML5)</span>
+      <span>Built with WCAG 2.2 AA Accessibility, Printable Sloper Sheets &amp; Offline Auto-Save</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         SAFE STORAGE WRAPPER
+         ======================================================================== */
+      const STORAGE_KEY = "arm_mcl_scarlett_fashion_v2";
+      const memoryStore = {};
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem("arm_mcl_scarlett_fashion_v1");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (!parsed.measurements) parsed.measurements = { doll: {}, teen: {} };
+            return parsed;
+          }
+        } catch (_err) {
+          /* Ignore restricted storage */
+        }
+        return memoryStore[STORAGE_KEY] || {
+          prefs: { energy: "all", theme: "graffiti", irlen: "none", scale: "1", dyslexia: false },
+          selectedBrief: "",
+          steps: {},
+          techPack: { title: "", fabric: "", closures: "", notes: "" },
+          measurements: { doll: {}, teen: {} },
+          quizAnswers: {},
+          quizScore: 0
+        };
+      }
+
+      function saveState(state) {
+        memoryStore[STORAGE_KEY] = state;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {
+          /* Ignore restricted storage */
+        }
+      }
+
+      const state = loadState();
+
+      /* ========================================================================
+         NON-BLOCKING ARIA TOAST
+         ======================================================================== */
+      const toastEl = document.getElementById("status-toast");
+      const toastText = document.getElementById("status-text");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toastEl.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.hidden = true;
+        }, 5500);
+      }
+
+      document.getElementById("dismiss-toast-btn").addEventListener("click", () => {
+        toastEl.hidden = true;
+      });
+
+      /* ========================================================================
+         PRINT HANDLER (Prints clean A4 Sloper Chart + Stitch Guide)
+         ======================================================================== */
+      function triggerPrintSheet() {
+        const metaLine = document.getElementById("print-meta-line");
+        const garmentName = state.techPack && state.techPack.title ? " | Garment: " + state.techPack.title : "";
+        const briefName = state.selectedBrief ? " | Brief: " + state.selectedBrief : "";
+        metaLine.textContent = "1:6 Fashion Doll & Teen Sloper Measurements (cm) + Sewing Machine Quick-Fix Reference" + briefName + garmentName;
+        window.print();
+      }
+
+      document.getElementById("print-sheet-btn").addEventListener("click", triggerPrintSheet);
+      document.getElementById("print-tab-btn").addEventListener("click", triggerPrintSheet);
+
+      /* ========================================================================
+         PREFERENCES & ENERGY-MATCHED FILTERING
+         ======================================================================== */
+      const energySelect = document.getElementById("energy-select");
+      const themeSelect = document.getElementById("theme-select");
+      const irlenSelect = document.getElementById("irlen-select");
+      const scaleSelect = document.getElementById("scale-select");
+      const dyslexiaBtn = document.getElementById("dyslexia-btn");
+      const energyHeading = document.getElementById("energy-heading");
+      const energyAdvice = document.getElementById("energy-advice");
+
+      const ENERGY_COPY = {
+        all: {
+          title: "⚡ Energy Match: All Studio Modes Active",
+          desc: "Pick a Fresh Design Brief in Tab 1 first, or switch Today's Creative Energy above to match whatever headspace you're in right now."
+        },
+        deep: {
+          title: "🔴 Sharp & Inventive Mode (Deep Work)",
+          desc: "DO NOW: Stage 1 (Concept Sketch) or Stage 3 (Pattern Drafting & Seam Engineering) while your spatial focus is at its peak."
+        },
+        steady: {
+          title: "🟡 Steady & Hands-On Mode (Making)",
+          desc: "DO NOW: Stage 4 (Mock-Up Fit Check) or Stage 5 (Final Fabric Stitching & Pressing)—great rhythm work without blank-page pressure."
+        },
+        low: {
+          title: "🟢 Low Drain / Chill Mode (~10–15 Mins)",
+          desc: "DO NOW: Stage 2 (Sloper Measurements in Tab 5 & Fabric Swatch Test) or Stage 6 (Tech Pack Notes)—easy wins that keep your project moving."
+        }
+      };
+
+      function applyPreferences() {
+        const p = state.prefs;
+        document.documentElement.setAttribute("data-energy", p.energy);
+        document.documentElement.setAttribute("data-theme", p.theme);
+        document.documentElement.setAttribute("data-irlen", p.irlen);
+        document.documentElement.setAttribute("data-dyslexia", String(p.dyslexia));
+        document.documentElement.style.setProperty("--font-scale", p.scale);
+
+        energySelect.value = p.energy;
+        themeSelect.value = p.theme;
+        irlenSelect.value = p.irlen;
+        scaleSelect.value = p.scale;
+        dyslexiaBtn.setAttribute("aria-pressed", String(p.dyslexia));
+        dyslexiaBtn.textContent = p.dyslexia ? "Dyslexia Spacing: On" : "Dyslexia Spacing: Off";
+
+        const copy = ENERGY_COPY[p.energy] || ENERGY_COPY.all;
+        energyHeading.textContent = copy.title;
+        energyAdvice.textContent = copy.desc;
+
+        document.querySelectorAll(".stage-card").forEach((card) => {
+          const tier = card.getAttribute("data-tier");
+          if (p.energy === "all") {
+            card.classList.remove("dimmed", "highlighted");
+          } else if (tier === p.energy) {
+            card.classList.remove("dimmed");
+            card.classList.add("highlighted");
+          } else {
+            card.classList.add("dimmed");
+            card.classList.remove("highlighted");
+          }
+        });
+      }
+
+      energySelect.addEventListener("change", () => {
+        state.prefs.energy = energySelect.value;
+        saveState(state);
+        applyPreferences();
+        showToast("Updated studio tasks to match your current creative energy.");
+      });
+
+      themeSelect.addEventListener("change", () => {
+        state.prefs.theme = themeSelect.value;
+        saveState(state);
+        applyPreferences();
+      });
+
+      irlenSelect.addEventListener("change", () => {
+        state.prefs.irlen = irlenSelect.value;
+        saveState(state);
+        applyPreferences();
+      });
+
+      scaleSelect.addEventListener("change", () => {
+        state.prefs.scale = scaleSelect.value;
+        saveState(state);
+        applyPreferences();
+      });
+
+      dyslexiaBtn.addEventListener("click", () => {
+        state.prefs.dyslexia = !state.prefs.dyslexia;
+        saveState(state);
+        applyPreferences();
+      });
+
+      /* ========================================================================
+         TAB NAVIGATION
+         ======================================================================== */
+      const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+      const tabPanels = Array.from(document.querySelectorAll(".module-panel"));
+
+      function activateTab(targetId) {
+        stopSpeech();
+        tabButtons.forEach((btn) => {
+          btn.setAttribute("aria-selected", String(btn.getAttribute("data-target") === targetId));
+        });
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle("active", panel.id === targetId);
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => activateTab(btn.getAttribute("data-target")));
+      });
+
+      document.getElementById("jump-project-btn").addEventListener("click", () => {
+        activateTab("panel-project");
+      });
+
+      /* ========================================================================
+         VOICE GATE (UK Speech Synthesis)
+         ======================================================================== */
+      const ttsBtn = document.getElementById("tts-btn");
+      const ttsLabel = document.getElementById("tts-label");
+      let isSpeaking = false;
+
+      function stopSpeech() {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        isSpeaking = false;
+        ttsLabel.textContent = "Read Aloud";
+        ttsBtn.setAttribute("aria-pressed", "false");
+      }
+
+      function initVoiceGate() {
+        if (!("speechSynthesis" in window)) return;
+        const check = () => {
+          if (window.speechSynthesis.getVoices().length > 0) ttsBtn.hidden = false;
+        };
+        check();
+        window.speechSynthesis.addEventListener("voiceschanged", check);
+      }
+
+      ttsBtn.addEventListener("click", () => {
+        if (!("speechSynthesis" in window)) return;
+        if (isSpeaking) {
+          stopSpeech();
+          return;
+        }
+        const activePanel = document.querySelector(".module-panel.active");
+        if (!activePanel) return;
+        const utt = new SpeechSynthesisUtterance(activePanel.innerText.slice(0, 3500));
+        const uk = window.speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().includes("en-gb"));
+        if (uk) utt.voice = uk;
+        utt.lang = "en-GB";
+        utt.onend = stopSpeech;
+        utt.onerror = stopSpeech;
+        isSpeaking = true;
+        ttsLabel.textContent = "Stop Reading";
+        ttsBtn.setAttribute("aria-pressed", "true");
+        window.speechSynthesis.speak(utt);
+      });
+
+      /* ========================================================================
+         DESIGN BRIEF SELECTION (5 Fresh Ideas)
+         ======================================================================== */
+      function renderSelectedBrief() {
+        const brief = state.selectedBrief;
+        document.getElementById("stat-brief").textContent = brief || "Not Picked Yet";
+        document.getElementById("stat-brief-sub").textContent = brief ? "Locked into Capstone Project" : "Choose 1 of 5 sparks in Tab 1";
+
+        document.querySelectorAll(".spark-card").forEach((card) => {
+          const btn = card.querySelector(".select-brief-btn");
+          const isMatch = btn && btn.getAttribute("data-brief") === brief;
+          card.classList.toggle("selected-spark", isMatch);
+          if (btn) btn.textContent = isMatch ? "Selected Brief ✓" : "Choose This Brief";
+        });
+      }
+
+      document.querySelectorAll(".select-brief-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedBrief = btn.getAttribute("data-brief");
+          saveState(state);
+          renderSelectedBrief();
+          showToast("Locked in brief: " + state.selectedBrief + "! Ready for Stage 1 in Tab 2.");
+        });
+      });
+
+      /* ========================================================================
+         CAPSTONE MILESTONE CHECKLISTS
+         ======================================================================== */
+      const stepInputs = Array.from(document.querySelectorAll('input[type="checkbox"][data-step]'));
+
+      stepInputs.forEach((cb) => {
+        const key = cb.getAttribute("data-step");
+        cb.checked = Boolean(state.steps[key]);
+        cb.addEventListener("change", () => {
+          state.steps[key] = cb.checked;
+          saveState(state);
+          updateProgress();
+        });
+      });
+
+      /* ========================================================================
+         PATTERN & YARDAGE CALCULATOR
+         ======================================================================== */
+      const calcScale = document.getElementById("calc-scale");
+      const calcFit = document.getElementById("calc-fit");
+      const calcChest = document.getElementById("calc-chest");
+      const calcLength = document.getElementById("calc-length");
+      const calcOutput = document.getElementById("calc-output");
+
+      calcScale.addEventListener("change", () => {
+        if (calcScale.value === "doll") {
+          calcChest.value = "13.5";
+          calcLength.value = "11";
+        } else {
+          calcChest.value = "84";
+          calcLength.value = "60";
+        }
+      });
+
+      function runPatternCalculation() {
+        const scale = calcScale.value;
+        const fit = calcFit.value;
+        const chest = Math.max(4, parseFloat(calcChest.value) || 84);
+        const length = Math.max(4, parseFloat(calcLength.value) || 60);
+
+        const easeMap = {
+          human: { fitted: 4, regular: 8, oversized: 16, seam: 1.5, hem: 3.0 },
+          doll:  { fitted: 0.8, regular: 1.5, oversized: 3.0, seam: 0.6, hem: 1.0 }
+        };
+        const cfg = easeMap[scale];
+        const ease = cfg[fit];
+        const finishedCirc = chest + ease;
+        const halfPanelCut = (finishedCirc / 2) + (cfg.seam * 2);
+        const cutLength = length + cfg.seam + cfg.hem;
+        const recommendedFabric = scale === "doll"
+          ? Math.ceil(cutLength * 2.2) + " cm × 45 cm fat-quarter / scrap"
+          : (Math.ceil(((cutLength * 2) + 25) / 10) / 10).toFixed(1) + " metres (of 140–150 cm wide fabric)";
+
+        calcOutput.innerHTML =
+          "<h4>Calculated Pattern Cut Dimensions (" + (scale === "doll" ? "1:6 Doll Prototype" : "Human Scale") + ")</h4>" +
+          "<ul style='margin:0; padding-left:20px;'>" +
+          "<li><strong>Finished Garment Chest:</strong> " + finishedCirc.toFixed(1) + " cm (includes +" + ease + " cm wearing ease)</li>" +
+          "<li><strong>Front Panel Cut Width:</strong> " + halfPanelCut.toFixed(1) + " cm (includes " + cfg.seam + " cm side seam allowances)</li>" +
+          "<li><strong>Back Panel Cut Width:</strong> " + halfPanelCut.toFixed(1) + " cm (includes " + cfg.seam + " cm side seam allowances)</li>" +
+          "<li><strong>Panel Cut Length:</strong> " + cutLength.toFixed(1) + " cm (includes " + cfg.seam + " cm shoulder + " + cfg.hem + " cm hem)</li>" +
+          "<li><strong>Recommended Fabric Amount:</strong> " + recommendedFabric + "</li>" +
+          "</ul>";
+      }
+
+      document.getElementById("run-calc-btn").addEventListener("click", runPatternCalculation);
+
+      /* ========================================================================
+         TECH PACK AUTO-SAVE
+         ======================================================================== */
+      const tpTitle = document.getElementById("tp-title");
+      const tpFabric = document.getElementById("tp-fabric");
+      const tpClosures = document.getElementById("tp-closures");
+      const tpNotes = document.getElementById("tp-notes");
+
+      tpTitle.value = state.techPack.title || "";
+      tpFabric.value = state.techPack.fabric || "";
+      tpClosures.value = state.techPack.closures || "";
+      tpNotes.value = state.techPack.notes || "";
+
+      document.getElementById("save-tp-btn").addEventListener("click", () => {
+        state.techPack = {
+          title: tpTitle.value.trim(),
+          fabric: tpFabric.value.trim(),
+          closures: tpClosures.value.trim(),
+          notes: tpNotes.value.trim()
+        };
+        saveState(state);
+        showToast("Saved Scarlett's Tech Pack locally!");
+      });
+
+      /* ========================================================================
+         SLOPER MEASUREMENT CHART (1:6 DOLL & TEEN + AUTO-SAVE + PRINT MIRROR)
+         ======================================================================== */
+      const SLOPER_ROWS = [
+        { key: "neck",      label: "1. Neck Base",         tip: "Wrap tape gently around base of neck above collarbone.", doll: "5.2",  teen: "34.0" },
+        { key: "chest",     label: "2. Bust / Chest",      tip: "Parallel to floor around fullest chest; keep 2 fingers ease.", doll: "13.5", teen: "82.0" },
+        { key: "waist",     label: "3. Natural Waist",     tip: "Narrowest part of torso (just above belly button).", doll: "9.5",  teen: "66.0" },
+        { key: "hip",       label: "4. Full Hip",          tip: "Around widest part of hips/seat, tape level all around.", doll: "13.5", teen: "88.0" },
+        { key: "shoulder",  label: "5. Shoulder Seam",     tip: "From neck base side point out to shoulder bone tip.", doll: "1.4",  teen: "12.0" },
+        { key: "backlen",   label: "6. Back Waist Length", tip: "From prominent neck bone straight down spine to waist.", doll: "6.5",  teen: "38.5" },
+        { key: "armhole",   label: "7. Armhole Depth",     tip: "From shoulder tip down to underarm crease + 1.5 cm ease.", doll: "3.2",  teen: "19.5" },
+        { key: "sleeve",    label: "8. Sleeve Length",     tip: "With elbow slightly bent, from shoulder tip over elbow to wrist.", doll: "9.5",  teen: "57.0" },
+        { key: "wrist",     label: "9. Wrist / Cuff",      tip: "Around wrist bone + room to slide hand through cuff.", doll: "3.0",  teen: "16.5" },
+        { key: "toplen",    label: "10. Top / Jacket Len", tip: "From shoulder neck point down front to desired hem.", doll: "11.0", teen: "60.0" },
+        { key: "inseam",    label: "11. Trouser Inseam",   tip: "From inner thigh crotch seam straight down to ankle bone.", doll: "13.5", teen: "75.0" }
+      ];
+
+      function buildSloperTable() {
+        const tbody = document.getElementById("sloper-tbody");
+        tbody.innerHTML = "";
+        SLOPER_ROWS.forEach((row) => {
+          const tr = document.createElement("tr");
+
+          const tdName = document.createElement("td");
+          tdName.innerHTML = "<strong>" + row.label + "</strong>";
+
+          const tdTip = document.createElement("td");
+          tdTip.textContent = row.tip;
+
+          const tdDollRef = document.createElement("td");
+          tdDollRef.style.fontFamily = "var(--font-mono)";
+          tdDollRef.textContent = row.doll + " cm";
+
+          const tdTeenRef = document.createElement("td");
+          tdTeenRef.style.fontFamily = "var(--font-mono)";
+          tdTeenRef.textContent = row.teen + " cm";
+
+          const tdDollUser = document.createElement("td");
+          const dollVal = (state.measurements.doll && state.measurements.doll[row.key]) || "";
+          const dollInput = document.createElement("input");
+          dollInput.type = "number";
+          dollInput.step = "0.1";
+          dollInput.min = "0";
+          dollInput.max = "100";
+          dollInput.className = "meas-input";
+          dollInput.placeholder = row.doll;
+          dollInput.value = dollVal;
+          dollInput.setAttribute("aria-label", row.label + " Scarlett's doll measurement in cm");
+
+          const dollMirror = document.createElement("span");
+          dollMirror.className = "print-mirror";
+          dollMirror.textContent = dollVal ? dollVal + " cm" : "______ cm";
+
+          dollInput.addEventListener("input", () => {
+            if (!state.measurements.doll) state.measurements.doll = {};
+            state.measurements.doll[row.key] = dollInput.value;
+            dollMirror.textContent = dollInput.value ? dollInput.value + " cm" : "______ cm";
+            saveState(state);
+          });
+          tdDollUser.appendChild(dollInput);
+          tdDollUser.appendChild(dollMirror);
+
+          const tdTeenUser = document.createElement("td");
+          const teenVal = (state.measurements.teen && state.measurements.teen[row.key]) || "";
+          const teenInput = document.createElement("input");
+          teenInput.type = "number";
+          teenInput.step = "0.5";
+          teenInput.min = "0";
+          teenInput.max = "250";
+          teenInput.className = "meas-input";
+          teenInput.placeholder = row.teen;
+          teenInput.value = teenVal;
+          teenInput.setAttribute("aria-label", row.label + " Scarlett's own measurement in cm");
+
+          const teenMirror = document.createElement("span");
+          teenMirror.className = "print-mirror";
+          teenMirror.textContent = teenVal ? teenVal + " cm" : "______ cm";
+
+          teenInput.addEventListener("input", () => {
+            if (!state.measurements.teen) state.measurements.teen = {};
+            state.measurements.teen[row.key] = teenInput.value;
+            teenMirror.textContent = teenInput.value ? teenInput.value + " cm" : "______ cm";
+            saveState(state);
+          });
+          tdTeenUser.appendChild(teenInput);
+          tdTeenUser.appendChild(teenMirror);
+
+          tr.appendChild(tdName);
+          tr.appendChild(tdTip);
+          tr.appendChild(tdDollRef);
+          tr.appendChild(tdTeenRef);
+          tr.appendChild(tdDollUser);
+          tr.appendChild(tdTeenUser);
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById("sync-calc-btn").addEventListener("click", () => {
+        const customTeenChest = state.measurements.teen && state.measurements.teen.chest;
+        const customTeenLen = state.measurements.teen && state.measurements.teen.toplen;
+        const customDollChest = state.measurements.doll && state.measurements.doll.chest;
+        const customDollLen = state.measurements.doll && state.measurements.doll.toplen;
+
+        if (customTeenChest || customTeenLen) {
+          calcScale.value = "human";
+          if (customTeenChest) calcChest.value = customTeenChest;
+          if (customTeenLen) calcLength.value = customTeenLen;
+        } else if (customDollChest || customDollLen) {
+          calcScale.value = "doll";
+          if (customDollChest) calcChest.value = customDollChest;
+          if (customDollLen) calcLength.value = customDollLen;
+        } else {
+          calcScale.value = "human";
+          calcChest.value = "82";
+          calcLength.value = "60";
+        }
+        activateTab("panel-tools");
+        runPatternCalculation();
+        showToast("Loaded measurements into the Pattern Calculator!");
+      });
+
+      document.getElementById("clear-meas-btn").addEventListener("click", () => {
+        state.measurements = { doll: {}, teen: {} };
+        saveState(state);
+        buildSloperTable();
+        showToast("Cleared custom measurements.");
+      });
+
+      /* ========================================================================
+         FABRIC & STITCH TROUBLESHOOTING GUIDE (8 REAL-WORLD RESCUES)
+         ======================================================================== */
+      const TROUBLE_ITEMS = [
+        {
+          cat: "tension",
+          tag: "Thread & Tension",
+          title: "1. 'Bird's Nesting' (Tangled Thread Loops Underneath Fabric)",
+          cause: "The upper thread missed the take-up lever, or you threaded the machine with the presser foot DOWN (keeping the tension discs closed).",
+          fix: "Raise the presser foot, completely re-thread the top spool from start to needle, and hold both thread tails gently for the first 3 stitches."
+        },
+        {
+          cat: "stretch",
+          tag: "Stretch & Knits",
+          title: "2. Skipped Stitches on Stretchy Jersey or Activewear",
+          cause: "A standard sharp universal needle pushes stretchy knit loops down into the throat plate instead of sliding cleanly between them.",
+          fix: "Swap to a Ballpoint / Stretch needle (75/11 or 80/12) and slightly reduce presser foot pressure."
+        },
+        {
+          cat: "mini",
+          tag: "Doll Scale & Thin Fabric",
+          title: "3. Tiny Doll Seams or Thin Fabric Getting Chewed Into the Needle Plate",
+          cause: "Starting right on a narrow corner over a wide zigzag needle opening pulls delicate fabric downward.",
+          fix: "Place a small strip of tissue paper under the seam start (tear it off after sewing), start 1 cm in from the edge, or use a straight-stitch plate."
+        },
+        {
+          cat: "mini",
+          tag: "Doll Scale & Thin Fabric",
+          title: "4. Puckered, Bunched-Up Seams on Lightweight Cotton or Satin",
+          cause: "Top thread tension is too tight, stitch length is too long, or hands are pulling the fabric through faster than the feed dogs.",
+          fix: "Lower top tension by 0.5–1 number, shorten stitch length to 2.0–2.2 mm, and guide the fabric without pulling."
+        },
+        {
+          cat: "tension",
+          tag: "Thread & Tension",
+          title: "5. Upper Thread Keeps Snapping Mid-Seam",
+          cause: "A bent or burred needle tip, thread snagging on the plastic spool notch, or upper tension dial cranked too high.",
+          fix: "Fit a brand-new needle (flat side facing the back), flip the spool so thread unwinds smoothly, and reset tension to standard (4)."
+        },
+        {
+          cat: "stretch",
+          tag: "Stretch & Knits",
+          title: "6. Wavy 'Lettuce Edge' Hem on T-Shirts or Knit Skirts",
+          cause: "The fabric stretches lengthwise while being fed under a standard presser foot.",
+          fix: "Use a walking foot or twin needle, loosen presser foot pressure, and steam-press afterward (lift and press straight down—never drag the iron)."
+        },
+        {
+          cat: "tension",
+          tag: "Thread & Tension",
+          title: "7. Thread Loops Showing on Either Top or Bottom of Seam",
+          cause: "Imbalance between upper spool tension and bobbin case tension.",
+          fix: "Golden rule: Loops underneath = re-thread and tighten the TOP path. Loops on top = check that the BOBBIN is seated properly in its tension spring."
+        },
+        {
+          cat: "heavy",
+          tag: "Denim & Thick Seams",
+          title: "8. Machine Stalls or Breaks Needles Over Thick Denim / Pocket Seams",
+          cause: "The presser foot tilts steeply upward when climbing a bulky seam ridge, bending the needle.",
+          fix: "Switch to a Denim needle (90/14 or 100/16), lengthen stitch to 3.0–3.5 mm, and tuck a folded cardboard 'hump jumper' shim behind the presser foot to keep it level."
+        }
+      ];
+
+      function buildTroubleGuide() {
+        const container = document.getElementById("trouble-list");
+        container.innerHTML = "";
+        TROUBLE_ITEMS.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "trouble-card";
+          card.setAttribute("data-cat", item.cat);
+          card.innerHTML =
+            "<span class='trouble-pill'>" + item.tag + "</span>" +
+            "<h3>" + item.title + "</h3>" +
+            "<div class='trouble-grid'>" +
+            "<div><strong>Why It Happens:</strong> " + item.cause + "</div>" +
+            "<div><strong>Fast Fix:</strong> " + item.fix + "</div>" +
+            "</div>";
+          container.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.getAttribute("data-cat");
+          document.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          document.querySelectorAll(".trouble-card").forEach((card) => {
+            const match = cat === "all" || card.getAttribute("data-cat") === cat;
+            card.hidden = !match;
+          });
+        });
+      });
+
+      /* ========================================================================
+         QUIZ (6 Questions)
+         ======================================================================== */
+      const QUIZ = [
+        {
+          id: "fq1",
+          q: "1. Which fabric grain runs parallel to the finished selvedge edge and stretches the least?",
+          opts: ["Lengthwise grain (warp)", "True bias (45° diagonal)", "Crosswise grain (weft)"],
+          ans: 0,
+          exp: "Lengthwise grain runs parallel to the selvedge and gives vertical stability so garments don't sag."
+        },
+        {
+          id: "fq2",
+          q: "2. Why do fashion designers make a 'toile' (mock-up) from inexpensive fabric before cutting final fabric?",
+          opts: ["To waste time before sewing", "To test fit, movement, and seam placement safely first", "Because sewing machines require two layers"],
+          ans: 1,
+          exp: "A toile lets you adjust fit and proportions without risking expensive final fabric."
+        },
+        {
+          id: "fq3",
+          q: "3. What should you do to a curved neckline seam allowance before turning it right-side out?",
+          opts: ["Glue it down with superglue", "Clip small notches up to 2 mm from the stitch line so it lies flat", "Pull the thread until it gathers"],
+          ans: 1,
+          exp: "Clipping curves releases tension so curved edges turn smoothly without puckering."
+        },
+        {
+          id: "fq4",
+          q: "4. Which sewing machine needle prevents snags on stretchy jersey or activewear fabric?",
+          opts: ["Heavy leather wedge needle", "Ballpoint / Stretch needle", "Rusty hand-sewing needle"],
+          ans: 1,
+          exp: "Ballpoint needles have a rounded tip that slips between knit loops instead of piercing and tearing them."
+        },
+        {
+          id: "fq5",
+          q: "5. What is 'wearing ease' in garment pattern drafting?",
+          opts: ["Extra room added beyond body measurements so you can breathe and move", "The price tag on the fabric bolt", "The thread tension dial on the machine"],
+          ans: 0,
+          exp: "Without wearing ease, a woven garment cut to exact skin measurements would be impossible to move in."
+        },
+        {
+          id: "fq6",
+          q: "6. When is the best time to press seams with an iron during garment construction?",
+          opts: ["Only once at the very end", "Right after sewing each individual seam", "Never—pressing ruins fabric"],
+          ans: 1,
+          exp: "Pressing each seam as you sew locks the stitches into the fibres and makes joining the next piece accurate."
+        }
+      ];
+
+      function buildQuiz() {
+        const container = document.getElementById("quiz-container");
+        container.innerHTML = "";
+        QUIZ.forEach((item) => {
+          const fs = document.createElement("fieldset");
+          fs.className = "quiz-q";
+          const legend = document.createElement("legend");
+          legend.textContent = item.q;
+          fs.appendChild(legend);
+
+          item.opts.forEach((opt, idx) => {
+            const label = document.createElement("label");
+            label.className = "quiz-option";
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = item.id;
+            radio.value = String(idx);
+            if (state.quizAnswers[item.id] === idx) radio.checked = true;
+            radio.addEventListener("change", () => {
+              state.quizAnswers[item.id] = idx;
+              saveState(state);
+            });
+            const span = document.createElement("span");
+            span.textContent = opt;
+            label.appendChild(radio);
+            label.appendChild(span);
+            fs.appendChild(label);
+          });
+
+          const exp = document.createElement("div");
+          exp.className = "quiz-explanation";
+          exp.id = "exp-" + item.id;
+          exp.hidden = true;
+          fs.appendChild(exp);
+          container.appendChild(fs);
+        });
+      }
+
+      function gradeQuiz(silent) {
+        let score = 0;
+        let answered = 0;
+        QUIZ.forEach((item) => {
+          const chosen = state.quizAnswers[item.id];
+          const exp = document.getElementById("exp-" + item.id);
+          if (typeof chosen === "number") {
+            answered++;
+            const ok = chosen === item.ans;
+            if (ok) score++;
+            if (exp) {
+              exp.hidden = false;
+              exp.textContent = (ok ? "Correct! " : "Review: ") + item.exp;
+            }
+          }
+        });
+        state.quizScore = score;
+        saveState(state);
+        updateProgress();
+        if (!silent) {
+          showToast("Quiz graded: " + score + " / " + QUIZ.length + " (" + answered + " answered).");
+        }
+      }
+
+      document.getElementById("grade-quiz-btn").addEventListener("click", () => gradeQuiz(false));
+
+      /* ========================================================================
+         PROGRESS & ACADEMY EXPORT
+         ======================================================================== */
+      function updateProgress() {
+        const doneSteps = stepInputs.filter((c) => c.checked).length;
+        const totalSteps = stepInputs.length;
+        document.getElementById("stat-steps").textContent = doneSteps + " / " + totalSteps;
+        document.getElementById("bar-steps").style.width = Math.round((doneSteps / totalSteps) * 100) + "%";
+        document.getElementById("pill-steps").textContent = doneSteps + "/" + totalSteps + " Steps";
+
+        const qScore = state.quizScore || 0;
+        document.getElementById("stat-quiz").textContent = qScore + " / 6";
+        document.getElementById("bar-quiz").style.width = Math.round((qScore / 6) * 100) + "%";
+        document.getElementById("pill-quiz").textContent = qScore + "/6 Quiz";
+      }
+
+      function buildSummary() {
+        const doneSteps = stepInputs.filter((c) => c.checked).length;
+        return [
+          "Arm-McL Academy — Course Progress Summary",
+          "Learner: Scarlett (13)",
+          "Course: Fashion & Garment Design Studio",
+          "Selected Brief: " + (state.selectedBrief || "Not selected yet"),
+          "Garment Name: " + (state.techPack.title || "Untitled Design"),
+          "Capstone Milestones Completed: " + doneSteps + "/" + stepInputs.length,
+          "Engineering Quiz Score: " + (state.quizScore || 0) + "/6",
+          "Date: " + new Date().toLocaleDateString("en-GB")
+        ].join("\n");
+      }
+
+      document.getElementById("copy-academy-btn").addEventListener("click", async () => {
+        const summary = buildSummary();
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(summary);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = summary;
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast("Copied Scarlett's design progress! Paste it into Arm-McL Academy to log her work.");
+        } catch (_err) {
+          showToast("Ready to log: " + summary.replace(/\n/g, " | "));
+        }
+      });
+
+      document.getElementById("export-json-btn").addEventListener("click", () => {
+        const payload = {
+          academy: "Arm-McL Academy",
+          learner: "Scarlett",
+          course: "Fashion & Garment Design Studio",
+          exported_at: new Date().toISOString(),
+          data: state
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "scarlett-fashion-tech-pack.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Downloaded Scarlett's Tech Pack & progress JSON.");
+      });
+
+      /* ========================================================================
+         INIT
+         ======================================================================== */
+      applyPreferences();
+      initVoiceGate();
+      renderSelectedBrief();
+      buildSloperTable();
+      buildTroubleGuide();
+      buildQuiz();
+      gradeQuiz(true);
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
